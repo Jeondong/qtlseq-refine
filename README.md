@@ -2,9 +2,24 @@
 
 Multi-scale sliding-window summaries of retained ΔSNP-index signals, with descriptive simulations, an F2 population benchmark, and three rice examples.
 
-Associated manuscript: Jeon D, Shim K-C. *Refining QTL-seq Resolution by Re-analysis of Significant Delta SNP-Index Signals Using High-Resolution Sliding Windows.* (2026).
+Associated manuscript: Jeon D, Shim K-C. *Refining QTL-seq candidate regions in rice by re-analysis of significant delta SNP-index signals using high-resolution sliding windows* (2026).
 
 ## Revision status
+
+**December 2026.** Scripts added for the revised manuscript are in [revision_2026_12/](revision_2026_12/). They cover variant selection and peak stability, unequal bulks and non-additive inheritance, minimum marker counts, and the comparison with QTLseqr and PyBSASeq. The files described below are the October 2026 release and are unchanged, and their supplementary numbers differ from those in the revised article:
+
+| This repository | Revised article |
+| --- | --- |
+| Tables S1, S2, S3, S4 | Tables S4, S5, S6, S7 |
+| Table S5 (A and B) | Table S3 |
+| Data S1, S2 | Data S3, S5 |
+| Data S3, S4 | Data S4, S6 |
+| Data S5 | Data S7 |
+| Data S6 | Data S2 |
+| Figures S1, S2 | Figures S1, S2 |
+| Not included | Tables S1, S2, S8–S11; Data S1, S8 |
+
+The images in `figures/` are also from October 2026. Figure 1 was redrawn and Figure 9 was added for the revised article.
 
 The 2026-10-05 update incorporates the September simulation revision and verification of the supplied empirical files. The original six rice Excel files are unchanged. Existing F2 replicate results were reaggregated; no new F2 populations were generated for the reported revision. Previous repository versions remain available in Git history.
 
@@ -91,17 +106,17 @@ The first two columns supply position in bp and retained ΔSNP-index. The same s
 
 Each scan TSV contains `chrom`, `start`, `end`, `mid`, `value_mean`, and `count`. Windows are half-open `[start, end)` and `mid = start + width/2`. The default requires one retained SNP (`--min-snps 1`); unsupported windows are omitted. Original Excel outputs sometimes encode empty windows as mean zero; verification excludes `count=0` rows. The combined [supported-window export in Data S6](data/supplementary/Supplementary_Data_S6/empirical_supported_windows.tsv) adds `dataset` and `window` identifiers and preserves genuine zero means with positive SNP count. The verifier regenerates and checks all 16,875 rows.
 
-Filenames preserve the original `p99` labels. The retained inputs do not include all upstream data/code needed to independently reconstruct selection. This scan is not an automated iterative interval-selection algorithm.
+Filenames preserve the original `p99` labels. The unfiltered variant tables needed to repeat the p99 selection are supplied with the revised article (Supplementary Data S1), not in this repository. This scan is not an automated iterative interval-selection algorithm.
 
-Inputs contain 24,443 SNPs for OsABCI8, 12,068 for qHT1, and 103 for OsLESV. At 10 kb, median support is 14, 24 and 1 SNPs; single-SNP windows comprise 12.45%, 4.84% and 97.5% of supported windows. Small windows can expose sparse support rather than add mapping information.
+Inputs contain 24,443 variant records (SNPs and indels) for OsABCI8, 12,068 for qHT1, and 103 for OsLESV. At 10 kb, median support is 14, 24 and 1 records; single-record windows comprise 12.45%, 4.84% and 97.5% of supported windows. Small windows can expose sparse support rather than add mapping information.
 
-Table S5B selects the global minimum over supplied OsABCI8/qHT1 inputs and global maximum over OsLESV, taking the earliest start in an exact tie. Extrema are selected before referring to gene coordinates and can differ from local arrows in Figures 5–7. Distance is to the nearest locus boundary (zero inside); both start and midpoint distances are reported. The original empirical plotting convention still requires author confirmation.
+Table S5B selects the global minimum over supplied OsABCI8/qHT1 inputs and global maximum over OsLESV, taking the earliest start in an exact tie. Extrema are selected before referring to gene coordinates and can differ from the reference positions marked in Figures 5–7. Distance is to the nearest locus boundary (zero inside); both start and midpoint distances are reported. Figures 5–7 plot each window mean at the window midpoint.
 
 ## F2 population benchmark
 
 Seed 20260914 is used for 13 controlled conditions, each with 2,000 null calibration, 1,000 independent null-test and 1,000 QTL-test populations (52,000 overall). The single-QTL F2 model uses 400 individuals and varies bulk size, depth, marker density, recombination map, effect size and error. These are sensitivity scenarios, not estimates fitted to rice data. Settings and limitations are in `data/supplementary/Supplementary_Data_S5/benchmark_protocol.json`.
 
-Here p95/p99 are bulk-aware **null** cutoffs for individual absolute ΔSNP-index values. Window detection uses a separate held-out chromosome-maximum null threshold at nominal alpha 0.05, with strict exceedance. This concerns one chromosome, not genome-wide error. ALL/p95/p99 require ten retained SNPs; `p99_n1` is a one-SNP sensitivity analysis. Suffixes 2000/500/100 kb denote window width. The marker-fraction comparator uses the same p99 cutoff and is not PyBSASeq. The full summary preserves a reimplemented G-statistic comparator; no official comparator package execution is claimed.
+Here p95/p99 are bulk-aware **null** cutoffs for individual absolute ΔSNP-index values. Window detection uses a separate held-out chromosome-maximum null threshold at nominal alpha 0.05, with strict exceedance. This concerns one chromosome, not genome-wide error. ALL/p95/p99 require ten retained SNPs; `p99_n1` is a one-SNP sensitivity analysis. Suffixes 2000/500/100 kb denote window width. The marker-fraction comparator uses the same p99 cutoff and is not PyBSASeq. The full summary preserves a reimplemented G-statistic comparator. This benchmark did not run the published packages; the separate comparison with QTLseqr and PyBSASeq is in [revision_2026_12/method_comparison/](revision_2026_12/method_comparison/).
 
 Record and summary definitions:
 
@@ -125,4 +140,4 @@ This is substantially more expensive than verification. Choose a new output dire
 
 ## Citation and license
 
-Please cite the manuscript above. The repository's stated license is MIT License.
+Please cite the manuscript above. The code in this repository is released under the [MIT License](LICENSE).
